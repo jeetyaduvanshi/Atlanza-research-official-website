@@ -64,7 +64,7 @@ export function Footer() {
           <div className="flex w-full flex-wrap items-center gap-3 lg:w-auto">
             <Link
               href="/feasibility"
-              className="btn-ocean-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[14px] font-semibold text-white sm:flex-initial"
+              className="btn-ocean-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-6 py-3 text-[14px] font-bold sm:flex-initial"
             >
               Request Feasibility
               <ArrowUpRight className="h-4 w-4" />

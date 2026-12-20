@@ -100,25 +100,23 @@ export function OceanBackground({ variant = "hero", className = "" }: OceanBackg
         ))}
       </svg>
 
-      {/* Soft oceanic latitude telemetry labels on large screens */}
-      <div className="hidden lg:block">
-        <span className="absolute left-8 top-24 font-mono text-[10px] tracking-[0.2em] text-[#4FD1C5]/35">
-          40.71°N · 74.00°W
-        </span>
-        <span className="absolute right-8 top-24 font-mono text-[10px] tracking-[0.2em] text-[#4FD1C5]/35">
-          01.35°N · 103.82°E
-        </span>
-        {variant === "hero" && (
-          <>
-            <span className="absolute bottom-8 left-8 font-mono text-[10px] tracking-[0.2em] text-[#4FD1C5]/25">
-              51.50°N · 00.12°W
-            </span>
-            <span className="absolute bottom-8 right-8 font-mono text-[10px] tracking-[0.2em] text-[#4FD1C5]/25">
-              GLOBAL SAMPLE NETWORK · 50+ MKTS
-            </span>
-          </>
-        )}
-      </div>
+      {/* Soft oceanic latitude telemetry labels — hero only on wide screens so breadcrumbs never collide */}
+      {variant === "hero" && (
+        <div className="hidden xl:block">
+          <span className="absolute left-8 top-24 font-mono text-[10px] tracking-[0.2em] text-[#7DD3FC]/35">
+            40.71°N · 74.00°W
+          </span>
+          <span className="absolute right-8 top-24 font-mono text-[10px] tracking-[0.2em] text-[#7DD3FC]/35">
+            01.35°N · 103.82°E
+          </span>
+          <span className="absolute bottom-8 left-8 font-mono text-[10px] tracking-[0.2em] text-[#7DD3FC]/25">
+            51.50°N · 00.12°W
+          </span>
+          <span className="absolute bottom-8 right-8 font-mono text-[10px] tracking-[0.2em] text-[#7DD3FC]/25">
+            GLOBAL SAMPLE NETWORK · 50+ MKTS
+          </span>
+        </div>
+      )}
     </div>
   );
 }

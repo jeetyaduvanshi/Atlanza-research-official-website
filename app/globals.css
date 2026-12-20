@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy: #071A30;
-  --color-navy-deep: #030F1E;
-  --color-navy-slate: #0F2E52;
-  --color-navy-mid: #0B2542;
-  --color-ocean: #0284C7;
-  --color-teal: #0891B2;
-  --color-teal-dark: #0E7490;
-  --color-aqua: #22D3EE;
-  --color-aqua-soft: #67E8F9;
-  --color-alabaster: #F4F9FC;
-  --color-slate-soft: #EAF2F8;
-  --color-line: #DCE7F0;
-  --color-line-strong: #C2D4E3;
-  --color-ink: #071A30;
-  --color-ink-secondary: #3E546D;
-  --color-ink-muted: #607790;
+  --color-obsidian: #02050A;
+  --color-navy: #050B14;
+  --color-navy-deep: #02050A;
+  --color-navy-slate: #0B192C;
+  --color-navy-mid: #081322;
+  --color-ocean: #38BDF8;
+  --color-ocean-bright: #7DD3FC;
+  --color-ocean-ice: #BAE6FD;
+  --color-teal: #0284C7;
+  --color-teal-dark: #0369A1;
+  --color-aqua: #7DD3FC;
+  --color-aqua-soft: #BAE6FD;
+  --color-alabaster: #F4F8FC;
+  --color-slate-soft: #EBF3FA;
+  --color-line: #DCE7F2;
+  --color-line-strong: #C1D4E6;
+  --color-ink: #040911;
+  --color-ink-secondary: #3E5269;
+  --color-ink-muted: #60748A;
 
-  --font-sans: var(--font-geist), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -30,67 +34,77 @@
 
   body {
     background-color: #ffffff;
-    color: #071A30;
+    color: #040911;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), "Space Grotesk", ui-sans-serif, sans-serif;
+  }
+
   ::selection {
-    background-color: rgba(34, 211, 238, 0.25);
-    color: #071A30;
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #040911;
   }
 }
 
-/* Deep Atlantic Sapphire & Luminous Cyan surfaces */
+/* Rich Obsidian Black + Luminous Light Ocean Blue surfaces */
 .ocean-hero-surface {
   background:
-    radial-gradient(ellipse 85% 65% at 50% -12%, rgba(14, 165, 233, 0.34), transparent 60%),
-    radial-gradient(ellipse 55% 48% at 88% 18%, rgba(34, 211, 238, 0.2), transparent 58%),
-    radial-gradient(ellipse 50% 45% at 10% 72%, rgba(20, 184, 166, 0.16), transparent 62%),
-    linear-gradient(180deg, #03101F 0%, #071D36 56%, #0B2A4A 100%);
+    radial-gradient(ellipse 72% 48% at 50% -8%, rgba(56, 189, 248, 0.28), transparent 58%),
+    radial-gradient(ellipse 46% 36% at 86% 22%, rgba(125, 211, 252, 0.14), transparent 58%),
+    radial-gradient(ellipse 44% 38% at 14% 76%, rgba(14, 165, 233, 0.12), transparent 62%),
+    linear-gradient(180deg, #02050A 0%, #040A14 55%, #061121 100%);
 }
 
 .ocean-dark-band {
   background:
-    radial-gradient(ellipse 75% 58% at 15% 5%, rgba(14, 165, 233, 0.22), transparent 60%),
-    radial-gradient(ellipse 65% 55% at 88% 92%, rgba(34, 211, 238, 0.16), transparent 62%),
-    linear-gradient(180deg, #041326 0%, #071D36 52%, #06182E 100%);
+    radial-gradient(ellipse 70% 52% at 18% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(ellipse 58% 48% at 84% 96%, rgba(125, 211, 252, 0.12), transparent 62%),
+    linear-gradient(180deg, #02050A 0%, #050C17 50%, #030811 100%);
 }
 
 .ocean-card-glow {
   background:
-    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.22), transparent 52%),
-    radial-gradient(circle at 12% 90%, rgba(20, 184, 166, 0.24), transparent 55%),
-    linear-gradient(135deg, #061A31 0%, #0A2746 58%, #0E3859 100%);
+    radial-gradient(circle at 86% 12%, rgba(125, 211, 252, 0.2), transparent 50%),
+    radial-gradient(circle at 12% 92%, rgba(14, 165, 233, 0.18), transparent 54%),
+    linear-gradient(140deg, #03070E 0%, #071222 58%, #0B1D36 100%);
 }
 
 .ocean-light-surface {
   background:
-    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(14, 165, 233, 0.08), transparent 60%),
-    radial-gradient(ellipse 55% 42% at 0% 100%, rgba(20, 184, 166, 0.07), transparent 60%),
-    #F4F9FC;
+    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+    radial-gradient(ellipse 55% 42% at 0% 100%, rgba(14, 165, 233, 0.06), transparent 60%),
+    #F4F8FC;
 }
 
+/* High-contrast Light Ocean Blue button on dark obsidian */
 .btn-ocean-primary {
-  background: linear-gradient(135deg, #0284C7 0%, #0891B2 52%, #0D9488 100%);
-  box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 100%);
+  color: #020617 !important;
+  box-shadow:
+    0 12px 32px -10px rgba(56, 189, 248, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .btn-ocean-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 16px 36px -10px rgba(34, 211, 238, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 38px -8px rgba(125, 211, 252, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transform: translateY(-1px);
 }
 
 .diag-hatch-subtle {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(103, 232, 249, 0.045),
-    rgba(103, 232, 249, 0.045) 1px,
+    rgba(125, 211, 252, 0.035),
+    rgba(125, 211, 252, 0.035) 1px,
     transparent 1px,
-    transparent 24px
+    transparent 26px
   );
 }
 
@@ -109,7 +123,7 @@
 }
 
 .animate-ocean-marquee {
-  animation: ocean-marquee 32s linear infinite;
+  animation: ocean-marquee 30s linear infinite;
 }
 
 .animate-ocean-marquee:hover {
@@ -127,7 +141,7 @@
 }
 
 .animate-dash-flow {
-  animation: dash-flow 4.6s linear infinite;
+  animation: dash-flow 4.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,17 +151,16 @@
   }
 }
 
-/* Custom hairline scrollbars for wide tables */
 .ocean-scroll::-webkit-scrollbar {
   height: 6px;
   width: 6px;
 }
 
 .ocean-scroll::-webkit-scrollbar-track {
-  background: #EAF2F8;
+  background: #EBF3FA;
 }
 
 .ocean-scroll::-webkit-scrollbar-thumb {
-  background: #9CC0D9;
+  background: #9CC0E0;
   border-radius: 9999px;
 }

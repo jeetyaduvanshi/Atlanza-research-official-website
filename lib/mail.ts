@@ -112,22 +112,30 @@ export async function sendBrandedEmails(options: {
     footerNote: `${SITE.tagline} · Questions? Reply to ${SITE.email}`,
   });
 
-  await Promise.all([
-    transporter.sendMail({
-      from: `"${SITE.name}" <${config.user}>`,
-      to: config.receiver,
-      replyTo: options.replyTo || options.userEmail,
-      subject: options.adminSubject,
-      html: adminHtml,
-    }),
-    transporter.sendMail({
+  // Send admin notification FIRST so leads are never lost (no database)
+  await transporter.sendMail({
+    from: `"${SITE.name}" <${config.user}>`,
+    to: config.receiver,
+    replyTo: options.replyTo || options.userEmail,
+    subject: options.adminSubject,
+    html: adminHtml,
+  });
+
+  // Send user auto-reply independently so a bounced/invalid recipient never drops the lead
+  try {
+    await transporter.sendMail({
       from: `"${SITE.name}" <${config.user}>`,
       to: options.userEmail,
       replyTo: config.receiver,
       subject: options.userSubject,
       html: userHtml,
-    }),
-  ]);
+    });
+  } catch (autoReplyError) {
+    console.warn(
+      `[Atlanza Mail] Admin email delivered, but auto-reply to ${options.userEmail} failed:`,
+      autoReplyError
+    );
+  }
 
   return { delivered: true, mode: "smtp" };
 }

@@ -256,16 +256,16 @@ export function WorldReachMap({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setRegion(r.key)}
-                className={`relative rounded-xl border px-4 py-2 text-[13.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${
+                className={`relative rounded-xl border px-4 py-2 text-[13.5px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] ${
                   active
-                    ? "border-[#67E8F9]/80 bg-gradient-to-r from-[#0284C7] via-[#0891B2] to-[#0D9488] text-white shadow-[0_8px_28px_-6px_rgba(34,211,238,0.65)]"
-                    : "border-[#1E3F63] bg-[#0B2340]/80 text-slate-200 hover:border-[#38BDF8]/60 hover:bg-[#103055] hover:text-white"
+                    ? "border-[#BAE6FD]/80 bg-gradient-to-b from-[#7DD3FC] to-[#38BDF8] text-[#020617] shadow-[0_8px_28px_-6px_rgba(56,189,248,0.75)]"
+                    : "border-white/12 bg-[#040B15]/85 text-slate-200 hover:border-[#7DD3FC]/50 hover:bg-[#09172B] hover:text-white"
                 }`}
               >
                 {r.label}
                 <span
                   className={`ml-2 rounded px-1.5 py-0.5 font-mono text-[10px] ${
-                    active ? "bg-white/20 text-white" : "bg-white/[0.06] text-[#7DD3FC]"
+                    active ? "bg-[#020617]/15 text-[#020617]" : "bg-white/[0.06] text-[#7DD3FC]"
                   }`}
                 >
                   {r.marketCount.split(" ")[0]}
@@ -283,7 +283,7 @@ export function WorldReachMap({
 
       {/* Main map + region card */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-2xl border border-[#38BDF8]/25 bg-[#041428]/95 p-3 shadow-[0_28px_70px_-24px_rgba(2,132,199,0.45)] sm:p-5 lg:col-span-8">
+        <div className="relative overflow-hidden rounded-2xl border border-[#7DD3FC]/20 bg-[#02060D]/96 p-3 shadow-[0_28px_80px_-24px_rgba(0,0,0,0.9)] sm:p-5 lg:col-span-8">
           {/* Top-left subtle glowing corner highlight */}
           <div
             aria-hidden="true"
@@ -327,19 +327,19 @@ export function WorldReachMap({
           >
             <defs>
               <radialGradient id="oceanSphereGrad" cx="50%" cy="46%" r="58%">
-                <stop offset="0%" stopColor="#0E3860" stopOpacity="0.95" />
-                <stop offset="58%" stopColor="#072240" stopOpacity="0.96" />
-                <stop offset="100%" stopColor="#041326" stopOpacity="1" />
+                <stop offset="0%" stopColor="#0C2A4A" stopOpacity="0.92" />
+                <stop offset="56%" stopColor="#051326" stopOpacity="0.96" />
+                <stop offset="100%" stopColor="#02050B" stopOpacity="1" />
               </radialGradient>
               <linearGradient id="activeCountryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0284C7" />
-                <stop offset="55%" stopColor="#0891B2" />
-                <stop offset="100%" stopColor="#0D9488" />
+                <stop offset="0%" stopColor="#7DD3FC" />
+                <stop offset="55%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#0EA5E9" />
               </linearGradient>
               <linearGradient id="geodesicArc" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.4" />
-                <stop offset="50%" stopColor="#67E8F9" stopOpacity="1" />
-                <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.4" />
+                <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0.4" />
+                <stop offset="50%" stopColor="#E0F2FE" stopOpacity="1" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.4" />
               </linearGradient>
               <filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
                 <feGaussianBlur stdDeviation="2.8" result="blur" />
@@ -375,24 +375,24 @@ export function WorldReachMap({
                 const isActiveMarket = Boolean(c.alpha2);
                 const isHovered = hoveredCountry?.name === c.name;
 
-                let fill = "#0F2B4A";
-                let stroke = "#25507D";
+                let fill = "#0B1628";
+                let stroke = "#1E3352";
                 let strokeOpacity = 0.72;
 
                 if (isSelectedRegion && isActiveMarket) {
-                  fill = isHovered ? "#22D3EE" : "url(#activeCountryGrad)";
-                  stroke = "#7DD3FC";
-                  strokeOpacity = isHovered ? 1 : 0.85;
+                  fill = isHovered ? "#BAE6FD" : "url(#activeCountryGrad)";
+                  stroke = "#E0F2FE";
+                  strokeOpacity = isHovered ? 1 : 0.9;
                 } else if (isSelectedRegion) {
-                  fill = isHovered ? "#175E82" : "#124268";
-                  stroke = "#38BDF8";
-                  strokeOpacity = 0.6;
+                  fill = isHovered ? "#194C73" : "#103252";
+                  stroke = "#7DD3FC";
+                  strokeOpacity = 0.55;
                 } else if (isActiveMarket) {
-                  fill = isHovered ? "#1C4F7A" : "#163B61";
-                  stroke = "#3A6FA1";
+                  fill = isHovered ? "#1C466D" : "#11243E";
+                  stroke = "#2F5882";
                   strokeOpacity = 0.65;
                 } else if (isHovered) {
-                  fill = "#183D63";
+                  fill = "#132946";
                 }
 
                 return (
@@ -541,8 +541,8 @@ export function WorldReachMap({
           </div>
         </div>
 
-        {/* Upgraded region detail card */}
-        <div className="flex flex-col justify-between rounded-2xl border border-[#38BDF8]/25 bg-gradient-to-b from-[#0A2542]/90 to-[#06182D]/95 p-6 shadow-[0_24px_60px_-24px_rgba(2,132,199,0.35)] backdrop-blur-md lg:col-span-4">
+        {/* Upgraded obsidian region detail card */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#7DD3FC]/20 bg-gradient-to-b from-[#06101F]/95 to-[#02060D]/98 p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-md lg:col-span-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeRegion}
@@ -618,7 +618,7 @@ export function WorldReachMap({
           <div className="mt-6 flex flex-wrap gap-2.5 pt-2">
             <Link
               href={`/feasibility?region=${encodeURIComponent(activeRegion)}`}
-              className="btn-ocean-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-semibold text-white"
+              className="btn-ocean-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-bold"
             >
               Quote {activeRegion}
               <ArrowRight className="h-3.5 w-3.5" />

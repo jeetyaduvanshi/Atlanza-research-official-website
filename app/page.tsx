@@ -22,56 +22,63 @@ import { AGENCY_PILLARS, SITE, TICKER_ITEMS } from "@/lib/site";
 export default function HomePage() {
   return (
     <div className="bg-white">
-      {/* 1. HERO — Deep Atlantic Sapphire + Vivid Oceanic Gradient + Feasibility Dock */}
+      {/* 1. HERO — Rich Obsidian Black + Luminous Light Ocean Blue + Interactive World Map */}
       <section className="ocean-hero-surface relative overflow-hidden pb-16 pt-16 text-white sm:pb-24 sm:pt-20 lg:pt-24">
         <OceanBackground variant="hero" />
 
+        {/* Subtle overhead ocean spotlight arc */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#38BDF8]/[0.11] blur-[110px]"
+        />
+
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/35 bg-[#0284C7]/15 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#BAE6FD] shadow-[0_0_24px_-6px_rgba(34,211,238,0.45)]">
-              <Sparkles className="h-3.5 w-3.5 text-[#22D3EE]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#7DD3FC]/30 bg-[#050C17]/80 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#BAE6FD] shadow-[0_0_28px_-8px_rgba(56,189,248,0.5)] backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#7DD3FC]" />
               Global Market Research Sample Partner
             </div>
 
-            <h1 className="mt-7 text-4xl font-bold tracking-[-0.035em] text-white sm:text-6xl sm:leading-[1.06] lg:text-[68px]">
+            <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.045em] text-white sm:text-6xl sm:leading-[1.03] lg:text-[74px]">
               Global insights,{" "}
-              <span className="bg-gradient-to-r from-[#7DD3FC] via-[#22D3EE] to-[#2DD4BF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#E0F2FE] via-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent">
                 sourced across every ocean.
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-[16.5px] leading-relaxed text-slate-200/90 sm:text-[18.5px]">
-              Connect directly with verified <span className="font-semibold text-white">B2B decision-makers</span>{" "}
-              and <span className="font-semibold text-white">consumer panels</span> across{" "}
-              <span className="font-semibold text-[#7DD3FC]">50+ global markets</span> — backed by
-              honest feasibility (<span className="font-mono text-[#22D3EE]">&lt; 45m SLA</span>),
+            <p className="mx-auto mt-6 max-w-2xl text-[16.5px] leading-relaxed text-slate-300/90 sm:text-[18.5px]">
+              Connect directly with verified{" "}
+              <span className="font-semibold text-white">B2B decision-makers</span> and{" "}
+              <span className="font-semibold text-white">consumer panels</span> across{" "}
+              <span className="font-semibold text-[#BAE6FD]">50+ global markets</span> — backed by
+              honest feasibility (<span className="font-mono text-[#7DD3FC]">&lt; 45m SLA</span>),
               transparent project CPI, pilot waves welcomed, and zero minimum spend.
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
               <Link
                 href="/feasibility"
-                className="btn-ocean-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white sm:w-auto"
+                className="btn-ocean-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-bold sm:w-auto"
               >
                 Request Feasibility
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/capabilities"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#7DD3FC]/30 bg-white/[0.06] px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:border-[#67E8F9] hover:bg-white/[0.11] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur-sm transition hover:border-[#7DD3FC]/55 hover:bg-[#38BDF8]/10 sm:w-auto"
               >
                 Explore Capabilities
               </Link>
             </div>
 
-            {/* Crisp glass metrics strip */}
-            <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 rounded-2xl border border-[#38BDF8]/20 bg-[#05182E]/55 p-4 backdrop-blur-md sm:grid-cols-4 sm:gap-4 sm:p-5">
+            {/* Crisp obsidian glass metrics strip */}
+            <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#040912]/75 p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:grid-cols-4 sm:gap-4 sm:p-5">
               {SITE.metrics.map((metric) => (
                 <div key={metric.mono} className="text-center">
-                  <div className="bg-gradient-to-b from-white to-[#BAE6FD] bg-clip-text font-mono text-2xl font-bold tracking-tight text-transparent tabular-nums sm:text-[27px]">
+                  <div className="bg-gradient-to-b from-white via-[#E0F2FE] to-[#7DD3FC] bg-clip-text font-display text-2xl font-bold tracking-tight text-transparent tabular-nums sm:text-[28px]">
                     {metric.value}
                   </div>
-                  <div className="mt-1 text-[12px] font-medium text-slate-300/90">
+                  <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-slate-400">
                     {metric.prefix}
                     {metric.label}
                   </div>
@@ -90,15 +97,15 @@ export default function HomePage() {
       {/* 2. CAPABILITIES TICKER & TRUST STRIP */}
       <section
         aria-label="Capabilities and quality highlights"
-        className="overflow-hidden border-y border-[#38BDF8]/20 bg-gradient-to-r from-[#061B33] via-[#092746] to-[#061B33] py-3.5"
+        className="overflow-hidden border-y border-[#38BDF8]/20 bg-[#02050A] py-3.5"
       >
         <div className="flex w-max animate-ocean-marquee items-center gap-9">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
             <div
               key={`${item}-${idx}`}
-              className="flex shrink-0 items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#BAE6FD]"
+              className="flex shrink-0 items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#BAE6FD]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7DD3FC] shadow-[0_0_10px_#38BDF8]" />
               <span>{item}</span>
             </div>
           ))}
@@ -408,7 +415,7 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
                 <Link
                   href="/feasibility?type=Pilot+Wave"
-                  className="btn-ocean-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-semibold text-white sm:w-auto"
+                  className="btn-ocean-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-bold sm:w-auto"
                 >
                   Start a Pilot Wave
                   <ArrowRight className="h-4 w-4" />
